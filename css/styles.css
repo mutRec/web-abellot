@@ -36,10 +36,12 @@ body {
 
 /* Language selector */
 header {
-  background: rgba(253, 243, 231, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(42, 17, 7, 0.12);
+  background: transparent;
+  pointer-events: none;
+}
+
+header nav {
+  pointer-events: auto;
 }
 
 .lang-btn {
