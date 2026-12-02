@@ -328,6 +328,16 @@ header nav {
   }
 }
 
+/* Footer matte black & diffused */
+footer#contacte {
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 85% 130% at 50% 100%, rgba(30, 30, 34, 0.75) 0%, transparent 72%),
+    linear-gradient(180deg, #171719 0%, #0d0d0f 55%, #09090a 100%);
+  box-shadow: 0 -20px 44px -6px rgba(10, 10, 12, 0.5);
+}
+
 /* Footer responsive improvements */
 footer a[href^="tel"],
 footer a[href^="mailto"],

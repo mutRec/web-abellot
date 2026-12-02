@@ -18,10 +18,10 @@ Web d'Abellot (ABELLOT.net) amb selector de llengua. Landing d'una sola pàgina,
 ## Estat actual
 - **Header**: barra fixa transparent sense fons ni vora (`pointer-events: none` al contenidor i `auto` al `nav`), integrada sobre el fons del hero amb només els botons d'idioma CAT/ESP/ENG alineats a la dreta
 - **Hero** (`#inici`, línia 39): fons decoratiu fix (dos `blob` amb gradient radial i `grid-bg`) + columna de text (tagline, h1 de 3 línies, descripció, CTA de WhatsApp) + columna dreta amb el slideshow de l'abella (`.bee-slideshow`, 8 il·lustracions en crossfade)
-- **Footer** (`#contacte`): logotip ABELLOT.net, contactes (telèfon, email, WhatsApp) i © any dinàmic
+- **Footer** (`#contacte`): fons negre mate profund i difuminat (`#171719` → `#09090a` amb radial suau i ombra superior difusa), logotip ABELLOT.net, contactes (telèfon, email, WhatsApp) i © any dinàmic en tons blancs
 - **Selector de llengua**: `ca` / `es` / `en` amb diccionari `translations` a `js/main.js` i atributs `data-i18n` al HTML (inclou `lang` del `<html>`)
 - **Tipografia**: h1 amb `leading-[0.95]`, `whitespace-nowrap` i una línia amb text contornat (`.text-outline`)
-- **Paleta**: fons `#F5CE54` (groc abella càlid, `--bg`), text ink `#2A1107` (i cream `#FDF3E7` sobre el footer fosc), orange `#FF7F24` (accent), orange-deep `#7C2D12` (accent del h1 sobre el fons clar), yellow `#FFC93C` (highlight), honey `#F2C94C` (groc mel)
+- **Paleta**: fons `#F5CE54` (groc abella càlid, `--bg`), text ink `#2A1107`, footer negre mate difuminat (`#171719`–`#09090a`) amb textos en tons blancs, orange `#FF7F24` (accent), orange-deep `#7C2D12` (accent del h1 sobre el fons clar), yellow `#FFC93C` (highlight), honey `#F2C94C` (groc mel)
 
 ## Efectes i animacions
 - Cap element del fons fa bucle: sense `grain`, sense `blob-morph` ni `blob-pulse`; els `blob-1`/`blob-2` són fixes amb gradient radial i `grid-bg` és una quadrícula estàtica
@@ -58,6 +58,7 @@ Web d'Abellot (ABELLOT.net) amb selector de llengua. Landing d'una sola pàgina,
 - Escriptoris estrets (769–1023px): `#inici` passa a `overflow-y: auto` amb `align-items: flex-start` i marge automàtic perquè el hero no quedi escapsat
 - Fons canviat de taronja (`#F79A5A`) a tons groguencs tipus abella: `--bg` i `theme-color` a `#F5CE54`, `--honey` / `honey` a `#F2C94C`, `.blob-1` i `.blob-2` a gradients grocs i daurats de mel, `drop-shadow` de `.bee-slide` a ambre suau i ombra del `.btn-primary:hover` a to fosc `#2A1107` per mantenir separació sobre el fons groc
 - Barra superior d'idioma integrada com a extensió del hero: eliminat el fons crema translúcid, el `backdrop-filter` i el `border-bottom` de `header`, tret el `pt-12` de `#main-content` perquè el fons i els blobs/graella de `#inici` s'estenguin fins a dalt de tot, i ajustat el padding superior del contingut del hero (`pt-20 lg:pt-16`) per mantenir separació sota els botons
+- Footer (`#contacte`) canviat del fons marró (`bg-ink`) a un fons negre mate profund i difuminat (`linear-gradient` `#171719` → `#09090a`, `radial-gradient` suau i `box-shadow` superior difuminada) i tots els textos, números i enllaços (inclòs `.net` i `©`) passats a tons blancs (`text-white`, `text-white/90`, `text-white/75`, `text-white/70`, `text-white/60`, `hover:text-white`)
 
 ## Problemes detectats
 - Contradicció: aquest document diu "CSS pur, sense frameworks" però `index.html` carrega Tailwind CDN (línia 12); el CSS propi només complementa el layout
