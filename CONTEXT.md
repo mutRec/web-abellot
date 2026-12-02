@@ -21,7 +21,7 @@ Web d'Abellot (ABELLOT.net) amb selector de llengua. Landing d'una sola pàgina,
 - **Footer** (`#contacte`): logotip ABELLOT.net, contactes (telèfon, email, WhatsApp) i © any dinàmic
 - **Selector de llengua**: `ca` / `es` / `en` amb diccionari `translations` a `js/main.js` i atributs `data-i18n` al HTML (inclou `lang` del `<html>`)
 - **Tipografia**: h1 amb `leading-[0.95]`, `whitespace-nowrap` i una línia amb text contornat (`.text-outline`)
-- **Paleta**: fons `#F79A5A` (taronja claret, `--bg`), text ink `#2A1107` (i cream `#FDF3E7` sobre el footer fosc), orange `#FF7F24` (accent), orange-deep `#7C2D12` (accent del h1 sobre el fons clar), yellow `#FFC93C` (highlight), honey `#E8A87C` (blob secundari)
+- **Paleta**: fons `#F5CE54` (groc abella càlid, `--bg`), text ink `#2A1107` (i cream `#FDF3E7` sobre el footer fosc), orange `#FF7F24` (accent), orange-deep `#7C2D12` (accent del h1 sobre el fons clar), yellow `#FFC93C` (highlight), honey `#F2C94C` (groc mel)
 
 ## Efectes i animacions
 - Cap element del fons fa bucle: sense `grain`, sense `blob-morph` ni `blob-pulse`; els `blob-1`/`blob-2` són fixes amb gradient radial i `grid-bg` és una quadrícula estàtica
@@ -56,6 +56,7 @@ Web d'Abellot (ABELLOT.net) amb selector de llengua. Landing d'una sola pàgina,
 - Slideshow ampliat: desktop 560px (abans efectiu 384px per `lg:w-96`), tablet 460px i mòbil 360px; afegida una base/ombra el·líptica sota la il·lustració (`.bee-slideshow::after`); l'amplada de desktop es limita segons l'alçada del viewport (`min(560px, calc((100vh - 300px) * 1.2))`) per no retallar el hero
 - El slideshow ara arrenca amb `active` a la primera imatge (abans no es veia cap il·lustració fins al primer canvi, i amb `prefers-reduced-motion` no se'n veia cap)
 - Escriptoris estrets (769–1023px): `#inici` passa a `overflow-y: auto` amb `align-items: flex-start` i marge automàtic perquè el hero no quedi escapsat
+- Fons canviat de taronja (`#F79A5A`) a tons groguencs tipus abella: `--bg` i `theme-color` a `#F5CE54`, `--honey` / `honey` a `#F2C94C`, `.blob-1` i `.blob-2` a gradients grocs i daurats de mel, `drop-shadow` de `.bee-slide` a ambre suau i ombra del `.btn-primary:hover` a to fosc `#2A1107` per mantenir separació sobre el fons groc
 
 ## Problemes detectats
 - Contradicció: aquest document diu "CSS pur, sense frameworks" però `index.html` carrega Tailwind CDN (línia 12); el CSS propi només complementa el layout
