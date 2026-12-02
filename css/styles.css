@@ -1,13 +1,13 @@
 /* ABELLOT.net — estils propis SPA */
 :root {
-  --honey: #E8A87C;
+  --honey: #F2C94C;
   --cream: #FDF3E7;
   --orange: #FF7F24;
   --orange-deep: #7C2D12;
   --yellow: #FFC93C;
   --ink: #2A1107;
   --darkorange: #2A1107;
-  --bg: #F79A5A;
+  --bg: #F5CE54;
 }
 
 html {
@@ -70,8 +70,8 @@ header {
   min-height: 380px;
   right: -8vw;
   top: 6vh;
-  background: radial-gradient(circle at 35% 35%, rgba(255, 201, 60, .85), rgba(255, 127, 36, .6) 55%, transparent 75%);
-  opacity: 0.6;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 240, 130, .85), rgba(250, 204, 21, .5) 55%, transparent 75%);
+  opacity: 0.65;
 }
 
 .blob-2 {
@@ -81,8 +81,8 @@ header {
   min-height: 280px;
   left: -6vw;
   bottom: -4vh;
-  background: radial-gradient(circle at 40% 40%, rgba(211, 84, 0, .8), rgba(180, 60, 10, .3) 60%, transparent 75%);
-  opacity: 0.5;
+  background: radial-gradient(circle at 40% 40%, rgba(234, 179, 8, .75), rgba(202, 138, 4, .32) 60%, transparent 75%);
+  opacity: 0.55;
 }
 
 /* Grid background - subtle square grid with pointer highlight */
@@ -143,7 +143,7 @@ header {
 .btn-primary:hover {
   background: var(--yellow);
   color: var(--darkorange);
-  box-shadow: 0 18px 35px -12px rgba(255, 201, 60, .55);
+  box-shadow: 0 18px 35px -12px rgba(42, 17, 7, .35);
 }
 
 .btn-primary:hover::before {
@@ -190,7 +190,7 @@ header {
   object-fit: contain;
   opacity: 0;
   transition: opacity 1.2s ease;
-  filter: drop-shadow(0 24px 46px -22px rgba(255, 107, 26, .45));
+  filter: drop-shadow(0 24px 46px -22px rgba(161, 98, 7, .42));
   will-change: opacity;
 }
 
