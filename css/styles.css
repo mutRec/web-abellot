@@ -117,10 +117,18 @@ header nav {
   opacity: 1;
 }
 
-/* Missatge de Nadal: només es mostra en temporada */
+/* Missatge de Nadal: tipografia singular, centrat i destacat */
 .xmas-greeting {
   display: none;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--orange-deep);
+  text-shadow: 0 2px 14px rgba(255, 255, 255, .5);
 }
 
 body.xmas .xmas-greeting {
