@@ -132,17 +132,19 @@
   var snow = document.querySelector('.snow');
   if (snow && isXmas && !reduceMotion) {
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < 45; i++) {
+    for (var i = 0; i < 90; i++) {
       var flake = document.createElement('div');
       flake.className = 'snowflake';
-      var size = 3 + Math.random() * 5;
-      var dur = 9 + Math.random() * 11;
+      // Mides molt variades: molts flocs petits i alguns de ben grossos
+      var size = 4 + Math.pow(Math.random(), 2) * 16;
+      var dur = 10 + (size - 4) * 0.4 + Math.random() * 5;
       flake.style.setProperty('--x', (Math.random() * 100).toFixed(2) + '%');
       flake.style.setProperty('--size', size.toFixed(1) + 'px');
       flake.style.setProperty('--dur', dur.toFixed(1) + 's');
       flake.style.setProperty('--delay', '-' + (Math.random() * dur).toFixed(1) + 's');
-      flake.style.setProperty('--drift', ((Math.random() * 2 - 1) * 30).toFixed(0) + 'px');
-      flake.style.setProperty('--opacity', (0.35 + Math.random() * 0.55).toFixed(2));
+      flake.style.setProperty('--drift', ((Math.random() * 2 - 1) * (15 + size)).toFixed(0) + 'px');
+      flake.style.setProperty('--opacity', (0.35 + Math.random() * 0.6).toFixed(2));
+      flake.style.setProperty('--blur', ((size - 4) / 16 * 1.2).toFixed(1) + 'px');
       frag.appendChild(flake);
     }
     snow.appendChild(frag);

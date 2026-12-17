@@ -122,7 +122,7 @@ header nav {
   display: none;
   margin-bottom: 1rem;
   font-family: 'Fraunces', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -155,6 +155,7 @@ body.xmas .xmas-greeting {
   border-radius: 50%;
   background: rgba(255, 255, 255, .95);
   box-shadow: 0 0 6px 1px rgba(255, 255, 255, .55);
+  filter: blur(var(--blur, 0px));
   opacity: var(--opacity, .8);
   animation: snowfall var(--dur, 12s) linear var(--delay, 0s) infinite;
   will-change: transform;
