@@ -117,6 +117,57 @@ header nav {
   opacity: 1;
 }
 
+/* Missatge de Nadal: només es mostra en temporada */
+.xmas-greeting {
+  display: none;
+  margin-bottom: 0.75rem;
+}
+
+body.xmas .xmas-greeting {
+  display: block;
+}
+
+/* Neu sobre el fons groc del hero */
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--x, 50%);
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, .55);
+  opacity: var(--opacity, .8);
+  animation: snowfall var(--dur, 12s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--drift, 0px), calc(var(--fall, 100vh) / 4), 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--fall, 100vh) / 2), 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(var(--drift, 0px), calc(var(--fall, 100vh) * 0.75), 0) rotate(270deg);
+  }
+  100% {
+    transform: translate3d(0, var(--fall, 100vh), 0) rotate(360deg);
+  }
+}
+
 /* Buttons */
 .btn-primary {
   display: inline-flex;
@@ -387,6 +438,11 @@ footer a[href*="wa.me"] {
 
   .bee-slide {
     transition: none;
+  }
+
+  .snowflake {
+    animation: none;
+    display: none;
   }
 
   .reveal {

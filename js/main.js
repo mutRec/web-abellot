@@ -13,6 +13,7 @@
   var translations = {
     ca: {
       tagline: 'Estudi web petit, resultats grans',
+      xmas_greeting: 'Bon Nadal i un pròsper any 2027!',
       h1_line1: 'Webs estàtiques.',
       h1_line2: 'Senzilles.',
       h1_line3: 'Ràpides.',
@@ -22,6 +23,7 @@
     },
     es: {
       tagline: 'Estudio web pequeño, resultados grandes',
+      xmas_greeting: '¡Feliz Navidad y un próspero año 2027!',
       h1_line1: 'Webs estáticas.',
       h1_line2: 'Sencillas.',
       h1_line3: 'Rápidas.',
@@ -31,6 +33,7 @@
     },
     en: {
       tagline: 'Small web studio, big results',
+      xmas_greeting: 'Merry Christmas and a prosperous New Year 2027!',
       h1_line1: 'Static websites.',
       h1_line2: 'Simple.',
       h1_line3: 'Fast.',
@@ -62,6 +65,9 @@
     var taglineEl = document.querySelector('[data-i18n="tagline"]');
     if (taglineEl) taglineEl.textContent = t.tagline;
 
+    var xmasEl = document.querySelector('[data-i18n="xmas-greeting"]');
+    if (xmasEl) xmasEl.textContent = t.xmas_greeting;
+
     var h1Line1 = document.querySelector('[data-i18n="h1-line1"]');
     var h1Line2 = document.querySelector('[data-i18n="h1-line2"]');
     var h1Line3 = document.querySelector('[data-i18n="h1-line3"]');
@@ -88,6 +94,37 @@
       setLanguage(lang);
     });
   });
+
+  // Nadal: salutació i neu només en temporada (desembre → 7 de gener)
+  var now = new Date();
+  var isXmas = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 7);
+  if (isXmas) document.body.classList.add('xmas');
+
+  var snow = document.querySelector('.snow');
+  if (snow && isXmas && !reduceMotion) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 45; i++) {
+      var flake = document.createElement('div');
+      flake.className = 'snowflake';
+      var size = 3 + Math.random() * 5;
+      var dur = 9 + Math.random() * 11;
+      flake.style.setProperty('--x', (Math.random() * 100).toFixed(2) + '%');
+      flake.style.setProperty('--size', size.toFixed(1) + 'px');
+      flake.style.setProperty('--dur', dur.toFixed(1) + 's');
+      flake.style.setProperty('--delay', '-' + (Math.random() * dur).toFixed(1) + 's');
+      flake.style.setProperty('--drift', ((Math.random() * 2 - 1) * 30).toFixed(0) + 'px');
+      flake.style.setProperty('--opacity', (0.35 + Math.random() * 0.55).toFixed(2));
+      frag.appendChild(flake);
+    }
+    snow.appendChild(frag);
+
+    // Distància de caiguda segons l'alçada real del hero (mòbil inclòs)
+    function setFall() {
+      snow.style.setProperty('--fall', (snow.clientHeight + 60) + 'px');
+    }
+    setFall();
+    window.addEventListener('resize', setFall, { passive: true });
+  }
 
   // Slideshow de l'abella: crossfade automàtic entre les il·lustracions
   var slides = document.querySelectorAll('.bee-slide');
