@@ -67,6 +67,7 @@
 
     var xmasEl = document.querySelector('[data-i18n="xmas-greeting"]');
     if (xmasEl) xmasEl.textContent = t.xmas_greeting;
+    fitXmasGreeting();
 
     var h1Line1 = document.querySelector('[data-i18n="h1-line1"]');
     var h1Line2 = document.querySelector('[data-i18n="h1-line2"]');
@@ -99,6 +100,34 @@
   var now = new Date();
   var isXmas = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 7);
   if (isXmas) document.body.classList.add('xmas');
+
+  // El missatge ha de cabre sencer en una línia en qualsevol dels tres idiomes
+  var xmasGreeting = document.querySelector('[data-i18n="xmas-greeting"]');
+
+  function fitXmasGreeting() {
+    if (!xmasGreeting || !isXmas) return;
+    // Mesuram amb alineació esquerra: el text centrat pot sobresortir pels
+    // dos costats i scrollWidth no donaria l'amplada real del contingut.
+    xmasGreeting.style.textAlign = 'left';
+    xmasGreeting.style.fontSize = '';
+    var base = parseFloat(window.getComputedStyle(xmasGreeting).fontSize) || 24;
+    var available = xmasGreeting.clientWidth;
+    var content = xmasGreeting.scrollWidth;
+    xmasGreeting.style.textAlign = '';
+    if (available > 4 && content > available) {
+      xmasGreeting.style.fontSize = Math.max(12, Math.floor(base * (available - 4) / content)) + 'px';
+    }
+  }
+
+  if (isXmas) {
+    fitXmasGreeting();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitXmasGreeting);
+    }
+    window.addEventListener('resize', function () {
+      window.requestAnimationFrame(fitXmasGreeting);
+    }, { passive: true });
+  }
 
   var snow = document.querySelector('.snow');
   if (snow && isXmas && !reduceMotion) {
